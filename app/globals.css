@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: #0b0b0b; background: #0b0b0b; }
+
+:root {
+  --panel: #121212;
+  --panel-2: #161616;
+  --text: #f2f2f2;
+  --muted: #9aa0a6;
+  --accent: #89b4fa;
+  --accent-2: #94e2d5;
+}
+
+.container { display: grid; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+.header { padding: 16px 20px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #1f1f1f; background: linear-gradient(180deg, #101010, #0b0b0b); position: sticky; top: 0; z-index: 5; }
+.title { color: var(--text); font-weight: 600; letter-spacing: 0.2px; }
+.sub { color: var(--muted); font-size: 12px; }
+
+.main { display: grid; grid-template-columns: 360px 1fr; gap: 0; min-height: 0; }
+@media (max-width: 980px) { .main { grid-template-columns: 1fr; } }
+
+.sidebar { background: var(--panel); border-right: 1px solid #1f1f1f; padding: 16px; overflow: auto; }
+.section { margin-bottom: 16px; }
+.section h3 { color: var(--text); font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+.label { color: var(--muted); font-size: 12px; margin-bottom: 6px; display: block; }
+.input, .textarea, .button, .select { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid #1f1f1f; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.textarea { resize: vertical; min-height: 86px; }
+.button { cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.button.primary { background: linear-gradient(180deg, #1d283a, #111826); border-color: #263246; }
+.button.secondary { background: linear-gradient(180deg, #11332f, #0b201d); border-color: #1d4b43; }
+.button:hover { border-color: #2c2c2c; }
+.row { display: flex; gap: 8px; }
+
+.stage { position: relative; background: #0a0a0a; }
+.canvasWrap { position: sticky; top: 0; height: 100vh; }
+.toolbar { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; z-index: 10; }
+.badge { padding: 4px 8px; background: #111; border: 1px solid #1f1f1f; color: var(--muted); border-radius: 999px; font-size: 11px; }
+
+.palette { display: flex; gap: 4px; }
+.swatch { width: 18px; height: 18px; border-radius: 3px; border: 1px solid #1f1f1f; }
